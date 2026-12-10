@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <LangVersion>7.3</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace>HdmiViewer</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+
+    <!-- Wersja z pliku VERSION (wspólna z build.bat); trafia do nazwy pliku wynikowego. -->
+    <AppVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION').Trim())</AppVersion>
+    <Version>$(AppVersion)</Version>
+    <AssemblyVersion>$(AppVersion).0</AssemblyVersion>
+    <FileVersion>$(AppVersion).0</FileVersion>
+    <InformationalVersion>$(AppVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>HDMI Viewer</Product>
+    <AssemblyTitle>HDMI Viewer</AssemblyTitle>
+    <AssemblyName>HdmiViewer_v$(AppVersion)</AssemblyName>
+
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <!-- Ikona okna (wszystkie rozmiary); ikona pliku exe to ApplicationIcon. -->
+    <EmbeddedResource Include="app.ico" LogicalName="HdmiViewer.app.ico" />
+  </ItemGroup>
+
+  <!--
+    Budujemy do bin\ i KOPIUJEMY exe do katalogu głównego. Nie ustawiać OutputPath na katalog projektu:
+    IncrementalClean kasował wtedy pliki HdmiViewer_v*.exe z poprzednich wersji. Kopia nie jest w FileWrites,
+    więc nie jest sprzątana.
+  -->
+  <Target Name="CopyExeToRoot" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildThisFileDirectory)" SkipUnchangedFiles="false" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+
+</Project>

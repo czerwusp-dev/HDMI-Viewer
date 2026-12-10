@@ -1,0 +1,8 @@
+bin/
+obj/
+*.exe
+*.pdb
+.vs/
+*.user
+CLAUDE.md
+docs/CLAUDE_*.md
